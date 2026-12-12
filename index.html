@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Brain</title>
+  <meta name="theme-color" content="#121417">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="My Brain">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="login" class="screen" hidden>
+    <h1>My Brain</h1>
+    <form id="loginForm">
+      <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button>Open my brain</button>
+      <p id="loginErr" class="err"></p>
+    </form>
+  </main>
+
+  <main id="app" class="screen" hidden>
+    <header>
+      <h1>My Brain</h1>
+      <span id="net" class="pill"></span>
+    </header>
+
+    <section id="tab-dump" class="tab">
+      <textarea id="dump" placeholder="What's on your mind? Messy is fine."></textarea>
+      <button id="saveDump" class="big">Save to Inbox</button>
+      <div class="row2">
+        <label class="pick">Add screenshot<input id="pickImg" type="file" accept="image/*" multiple hidden></label>
+        <label class="pick">Add screen recording<input id="pickVid" type="file" accept="video/*" hidden></label>
+      </div>
+      <p class="small">Paste a TikTok link above and tap Save to Inbox. Or add a screenshot or recording. Type why you saved it first if you want.</p>
+      <p id="dumpMsg" class="msg"></p>
+      <div class="card">
+        <div class="row"><strong>Inbox</strong><span id="inboxCount" class="pill">...</span></div>
+        <button id="processBtn">Sort inbox</button>
+        <button id="copyProcess" class="ghost">Copy for any chat</button>
+        <div id="processOut" class="md"></div>
+      </div>
+    </section>
+
+    <section id="tab-now" class="tab" hidden><div id="nowOut" class="md">Loading...</div></section>
+
+    <section id="tab-browse" class="tab" hidden>
+      <div class="row2">
+        <input id="search" placeholder="Search by meaning, e.g. ways to make money from content" enterkeyhint="search">
+      </div>
+      <div class="row2">
+        <button id="smartSearch" class="chip on">Search</button>
+        <button id="graphBtn" class="chip">Show graph</button>
+      </div>
+      <div id="searchOut" class="md"></div>
+      <div id="graphBox" hidden>
+        <label class="small"><input type="checkbox" id="aiEdges" checked> Show connections AI noticed (dashed)</label>
+        <canvas id="graph"></canvas>
+        <div id="legend" class="small"></div>
+      </div>
+      <div id="tree"></div>
+      <article id="note" hidden>
+        <button id="back" class="ghost">Back</button>
+        <div id="noteOut" class="md"></div>
+        <textarea id="addText" placeholder="Add a thought to this note"></textarea>
+        <button id="addBtn">Add</button>
+      </article>
+    </section>
+
+    <section id="tab-dash" class="tab" hidden>
+      <div id="dashMake">
+        <h2>Dashboard on any topic</h2>
+        <input id="dashTopic" placeholder="Any topic, e.g. coffee shop sales in Dallas, NBA 3-pointers, Netflix trends">
+        <button id="dashGo" class="big">Build dashboard</button>
+        <details class="small"><summary>Use my own data instead</summary>
+          <label class="pick">Upload CSV<input id="dashFile" type="file" accept=".csv,text/csv" hidden></label>
+          <input id="dashUrl" placeholder="...or paste a link to a .csv file">
+        </details>
+        <p id="dashMsg" class="small"></p>
+        <h2>My dashboards</h2>
+        <div id="dashList"></div>
+      </div>
+      <div id="dashView" hidden>
+        <button id="dashBack" class="ghost">All dashboards</button>
+        <div id="dashOut"></div>
+      </div>
+    </section>
+
+    <section id="tab-ask" class="tab" hidden>
+      <textarea id="question" placeholder="Ask your brain. e.g. What should I focus on this week?"></textarea>
+      <button id="askBtn" class="big">Ask my notes</button>
+      <button id="copyAsk" class="ghost">Copy for any chat</button>
+      <div id="answer" class="md"></div>
+    </section>
+
+    <section id="tab-wins" class="tab" hidden>
+      <h2>Log a win</h2>
+      <textarea id="winText" placeholder="What went well? A result, a finished project, a compliment, a grade... numbers help!"></textarea>
+      <div class="row2" id="areas">
+        <button class="chip on" data-area="work">Work</button>
+        <button class="chip" data-area="school">School</button>
+        <button class="chip" data-area="personal">Personal</button>
+      </div>
+      <button id="saveWin" class="big">Save win</button>
+      <p id="winMsg" class="msg"></p>
+      <div class="card">
+        <strong>Turn my wins into</strong>
+        <select id="winStyle">
+          <option value="review">Performance review</option>
+          <option value="brag">Brag doc for my manager</option>
+          <option value="resume">Resume / LinkedIn bullets</option>
+          <option value="school">School / scholarship application</option>
+        </select>
+        <select id="winPeriod">
+          <option value="this-quarter">This quarter</option>
+          <option value="last-quarter">Last quarter</option>
+          <option value="this-year">This year</option>
+          <option value="last-12-months">Last 12 months</option>
+        </select>
+        <button id="winSummary">Write summary</button>
+        <button id="winCopy" class="ghost">Copy for any chat</button>
+        <div id="winOut" class="md"></div>
+      </div>
+      <h2>Recent wins</h2>
+      <div id="winList" class="md"></div>
+    </section>
+
+    <section id="tab-settings" class="tab" hidden>
+      <h2>Which AI is connected</h2>
+      <div id="aiList"></div>
+      <p class="small">Order and keys live in your hosting settings. If one runs out, the next one takes over. With none connected, use the "Copy for any chat" buttons.</p>
+      <h2>Save from any app (iPhone)</h2>
+      <ol class="small">
+        <li>Tap <strong>Get my shortcut key</strong> below and copy it.</li>
+        <li>Follow the steps in <strong>iPhone Shortcut</strong> in your notes (Notes tab > Home).</li>
+        <li>Then in TikTok: <strong>Share > More (...) > Save to My Brain</strong>.</li>
+      </ol>
+      <button id="getKey" class="ghost">Get my shortcut key</button>
+      <div id="keyOut" class="md"></div>
+      <p class="small">On your Samsung tablet: install this app (Chrome menu > Install app), then it shows up in the normal Share menu.</p>
+      <button id="logout" class="ghost">Log out</button>
+    </section>
+
+    <nav>
+      <button data-tab="dump" class="on"><span>Dump</span></button>
+      <button data-tab="now"><span>Now</span></button>
+      <button data-tab="browse"><span>Notes</span></button>
+      <button data-tab="dash"><span>Dash</span></button>
+      <button data-tab="wins"><span>Wins</span></button>
+      <button data-tab="ask"><span>Ask</span></button>
+      <button data-tab="settings"><span>Setup</span></button>
+    </nav>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
