@@ -4,6 +4,7 @@ import { requireAuth } from '../lib/auth.js';
 import { fail } from '../lib/http.js';
 import { buildIndex, resolver } from '../lib/notesindex.js';
 import { cosine } from '../lib/embed.js';
+import { lobeOf, LOBES } from '../lib/lobes.js';
 
 export const config = { maxDuration: 60 };
 const AI_THRESHOLD = Number(process.env.GRAPH_AI_THRESHOLD || 0.72);
@@ -30,7 +31,8 @@ export default async function handler(req, res) {
       }
     }
     res.status(200).json({
-      nodes: notes.map((n) => ({ id: n.path, title: n.title, folder: n.folder, tags: n.tags })),
+      lobes: LOBES,
+      nodes: notes.map((n) => ({ id: n.path, title: n.title, folder: n.folder, tags: n.tags, lobe: lobeOf(n) })),
       edges,
       ai: withVec.length > 0,
     });

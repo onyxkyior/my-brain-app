@@ -38,7 +38,7 @@ export function renderDashboard(el, meta, rows, mdRender) {
   el.innerHTML = `
     <div class="dhead"><h2>${esc(d.title)}</h2><p class="small">${esc(d.subtitle)}</p>
       ${meta.source?.type === 'practice' ? '<p class="warn">Practice data (made up, realistic patterns). Swap in a real source before publishing numbers.</p>' : ''}</div>
-    <div class="row2 dtabs"><button class="chip on" data-p="ov">Overview</button><button class="chip" data-p="in">Insights</button><button class="chip" data-p="bg">Build guide</button></div>
+    <div class="chipbar dtabs"><button class="chip2 on" data-p="ov">Overview</button><button class="chip2" data-p="in">Insights</button><button class="chip2" data-p="bg">Build guide</button></div>
     <div data-page="ov">
       <div class="filters">${d.filters.map((f) => `<label class="small">${esc(f)}<select data-f="${esc(f)}">${opts(f)}</select></label>`).join('')}</div>
       <div class="kpis"></div><div class="charts"></div>
@@ -50,7 +50,7 @@ export function renderDashboard(el, meta, rows, mdRender) {
       ${(meta.sources || []).length ? `<h3>Real data you could use</h3><ul>${meta.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="small">${esc(s.publisher || '')} · ${esc(s.why || '')} (check the link)</span></li>`).join('')}</ul>` : ''}
     </div>
     <div data-page="bg" hidden class="md">
-      <button class="dl">⬇️ Download Tableau-ready CSV</button>
+      <button class="dl">Download CSV for Tableau</button>
       <h3>Tableau</h3><div>${mdRender(meta.story?.tableauGuide || '')}</div>
       <h3>Alteryx</h3><div>${mdRender(meta.story?.alteryxGuide || '')}</div>
       <h3>Portfolio blurb</h3><p>${esc(meta.story?.portfolioBlurb || '')}</p>
@@ -60,12 +60,12 @@ export function renderDashboard(el, meta, rows, mdRender) {
     el.querySelector('.kpis').innerHTML = c.kpis.map((k) => `<div class="kpi"><span class="small">${esc(k.label)}</span><strong>${fmt(k.value, k.format)}</strong>${k.change == null ? '' : `<span class="${k.change >= 0 ? 'up' : 'down'}">${k.change >= 0 ? '+' : '-'}${(Math.abs(k.change) * 100).toFixed(1)}% <span class="small">2nd half vs 1st</span></span>`}</div>`).join('');
     el.querySelector('.charts').innerHTML = c.charts.map((ch) => {
       const f = fmtOf(ch.measure, ch.agg);
-      return `<div class="card"><strong>${esc(ch.title)}</strong>${ch.type === 'line' ? line(ch, f) : ch.type === 'donut' ? donut(ch, f) : bar(ch, f)}</div>`;
+      return `<div class="cardd"><strong>${esc(ch.title)}</strong>${ch.type === 'line' ? line(ch, f) : ch.type === 'donut' ? donut(ch, f) : bar(ch, f)}</div>`;
     }).join('') + `<p class="small">${c.rows.toLocaleString()} rows</p>`;
   };
   el.querySelectorAll('select[data-f]').forEach((s) => (s.onchange = () => { filters[s.dataset.f] = s.value; draw(); }));
-  el.querySelectorAll('.dtabs .chip').forEach((b) => (b.onclick = () => {
-    el.querySelectorAll('.dtabs .chip').forEach((x) => x.classList.toggle('on', x === b));
+  el.querySelectorAll('.dtabs .chip2').forEach((b) => (b.onclick = () => {
+    el.querySelectorAll('.dtabs .chip2').forEach((x) => x.classList.toggle('on', x === b));
     el.querySelectorAll('[data-page]').forEach((p) => (p.hidden = p.dataset.page !== b.dataset.p));
   }));
   el.querySelector('.dl').onclick = () => {

@@ -44,6 +44,7 @@ const json = (d, status = 200) => new Response(JSON.stringify(d), { status, head
 globalThis.fetch = async (url, opts = {}) => {
   url = String(url);
   const body = opts.body ? JSON.parse(opts.body) : null;
+  if (url.startsWith('https://cal.example/')) return new Response(globalThis.ICS || '', { status: 200 });
   if (url.includes('tiktok.com/t/')) { const r = new Response('<html></html>', { status: 200 }); Object.defineProperty(r, 'url', { value: 'https://www.tiktok.com/@coach/video/123' }); return r; }
   if (url.includes('tiktok.com/oembed')) { assert.match(decodeURIComponent(url), /video\/123/); return json({ title: '3 AI tools for overwhelmed students #ai', author_name: 'coach', thumbnail_url: 'https://p16.tiktokcdn.com/thumb.jpg' }); }
   if (url.includes('tiktokcdn.com')) return new Response(Buffer.from('fakejpeg'), { headers: { 'content-type': 'image/jpeg' } });
@@ -58,7 +59,8 @@ globalThis.fetch = async (url, opts = {}) => {
       aiCalls.push(name); lastAiBody = body;
       if (aiBehaviour[name] === 'quota') return new Response('quota exceeded', { status: 429 });
       const text = body.contents ? body.contents[0].parts.at(-1).text : (typeof body.messages.at(-1).content === 'string' ? body.messages.at(-1).content : body.messages.at(-1).content.at(-1).text);
-      const answer = text.includes('practiceData') ? DASH_PLAN : text.includes('Computed numbers') ? DASH_STORY : text.includes('"dateColumn","kpis","charts","filters"}') ? DASH_DESIGN : text.includes('Reply with ONLY a JSON') ? plan : `answer from ${name}`;
+      const hooked = globalThis.aiHook && globalThis.aiHook(text, body);
+      const answer = hooked ? hooked : text.includes('practiceData') ? DASH_PLAN : text.includes('Computed numbers') ? DASH_STORY : text.includes('"dateColumn","kpis","charts","filters"}') ? DASH_DESIGN : text.includes('Reply with ONLY a JSON') ? plan : `answer from ${name}`;
       if (name === 'gemini') return json({ candidates: [{ content: { parts: [{ text: answer }] } }] });
       if (name === 'claude') return json({ content: [{ type: 'text', text: answer }] });
       return json({ choices: [{ message: { content: answer } }] });

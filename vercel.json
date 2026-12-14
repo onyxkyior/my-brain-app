@@ -1,14 +1,42 @@
 {
   "functions": {
-    "api/process.js": { "maxDuration": 300 },
-    "api/ask.js": { "maxDuration": 120 },
-    "api/clip.js": { "maxDuration": 120 },
-    "api/wins.js": { "maxDuration": 120 },
-    "api/dash.js": { "maxDuration": 300 },
-    "api/search.js": { "maxDuration": 60 },
-    "api/graph.js": { "maxDuration": 60 }
+    "api/process.js": {
+      "maxDuration": 300
+    },
+    "api/ask.js": {
+      "maxDuration": 120
+    },
+    "api/clip.js": {
+      "maxDuration": 120
+    },
+    "api/wins.js": {
+      "maxDuration": 120
+    },
+    "api/dash.js": {
+      "maxDuration": 300
+    },
+    "api/search.js": {
+      "maxDuration": 60
+    },
+    "api/graph.js": {
+      "maxDuration": 60
+    },
+    "api/talk.js": {
+      "maxDuration": 300
+    },
+    "api/brief.js": {
+      "maxDuration": 120
+    }
   },
   "headers": [
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }
